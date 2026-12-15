@@ -30,6 +30,18 @@ Orb1ta VPN подходит тем, кому нужна оплата в рубл
 
 [Таблица по операторам и регионам](https://orb1ta.ru/mobile-test/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report) · [Методика и ограничения](measurements.md) · [Данные CSV](mobile-2026-12-05.csv) · [Код расчета](report.py)
 
+## Какой VPN сработает на моей SIM-карте
+
+Для выбора важен результат именно в вашей сети. Вот три примера из наших замеров 5 декабря. Входы A, B и C проверялись по отдельности. В каждом столбце указано число доступных сайтов из пяти.
+
+| Сеть | A | B | C |
+|---|---:|---:|---:|
+| [МТС в Центральном округе](https://orb1ta.ru/mobile-test/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report#mts-cfo) | 5 | 0 | 0 |
+| [Т2 в Южном округе](https://orb1ta.ru/mobile-test/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report#t2-yufo) | 0 | 5 | 5 |
+| [Yota в Южном округе](https://orb1ta.ru/mobile-test/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report#yota-yufo) | 0 | 0 | 0 |
+
+В 15 из 41 случая один вход открыл все пять сайтов, другой не открыл ни одного. Выбирая VPN для мобильного интернета, стоит проверить, поможет ли автоматический выбор с первой попытки. [Как провести проверку на телефоне и записать результат](phone-test.md).
+
 ## Как подключиться
 
 1. Откройте [Orb1ta VPN](https://orb1ta.ru/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report) и выберите почту или Telegram. Если подписка уже есть, вернитесь к прежнему способу входа.
