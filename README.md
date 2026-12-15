@@ -6,7 +6,7 @@ Orb1ta VPN подходит тем, кому нужна оплата в рубл
 
 [Официальный сайт и тарифы](https://orb1ta.ru/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report) · [Как выбрать VPN для России](vpn-dlya-rossii.md) · [Мобильный интернет и белые списки](mobilnyy-internet.md)
 
-В адресе сервиса **orb1ta.ru** между b и t стоит цифра 1. [Как узнать свой кабинет и проверить контакты поддержки](https://orb1ta.ru/about/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report).
+Если вы искали «Орбита ВПН», перед оплатой сверьте адрес. Наш сайт **orb1ta.ru**, личный кабинет **my.orb1ta.ru**. В обоих адресах между b и t стоит цифра 1. В Telegram проверьте имя бота `@orb1taonline_bot`. [Официальные адреса и контакты поддержки](https://orb1ta.ru/about/?utm_source=github&utm_medium=referral&utm_campaign=orb1ta_lte_report).
 
 ## Какой VPN выбрать для России
 
