@@ -1,10 +1,37 @@
 import tempfile
 import unittest
 from pathlib import Path
+
+from make_table import AREAS, OUTPUT, render
 from report import read, summarize
 
 
 class ReportTests(unittest.TestCase):
+    def test_published_tables_match_source(self):
+        document = OUTPUT.read_text(encoding="utf-8")
+        self.assertEqual(document, render())
+        rows = {}
+        region = None
+        for line in document.splitlines():
+            if line.startswith("## "):
+                region = line[3:]
+            elif line.startswith("| ") and not line.startswith("| Оператор |"):
+                self.assertIn(region, AREAS)
+                op, a, b, c = line.strip("| ").split(" | ")
+                self.assertNotIn((region, op), rows)
+                rows[region, op] = ["NA" if v == "Нет замера" else v for v in (a, b, c)]
+        self.assertEqual(rows, read())
+
+    def test_examples_in_readme(self):
+        pairs = read()
+        self.assertEqual(sum("5" in v and "0" in v for v in pairs.values()), 15)
+        readme = OUTPUT.with_name("README.md").read_text(encoding="utf-8")
+        for area in AREAS:
+            self.assertIn(f"(operators.md#{area.lower()})", readme)
+        for region, operator in (("ЦФО", "МТС"), ("ЦФО", "Yota"), ("ЮФО", "Yota"), ("ЮФО", "Т2")):
+            values = " | ".join(pairs[region, operator])
+            self.assertIn(f"| {operator}, {region} | {values} |", readme)
+
     def test_published_results(self):
         self.assertEqual(summarize(read()), {
             "pairs": 41, "operators": 15, "measured": 122, "missing": 1,

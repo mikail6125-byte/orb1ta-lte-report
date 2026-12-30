@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Проверка мобильной связи · Orb1ta VPN</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b121b;
+      --panel: #121e2c;
+      --text: #f6f5f0;
+      --muted: #b7c5d6;
+      --gold: #f3cb8b;
+      --line: #304357;
+      font: 100%/1.5 system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { margin: auto; max-width: 65rem; padding: 0 clamp(1rem, 4vw, 3rem) 2rem }
+    header, .brand, .actions { display: flex; align-items: center; gap: .6rem }
+    header { justify-content: space-between; padding: 1.15rem 0; border-bottom: 1px solid var(--line) }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em }
+    .brand small { color: var(--gold); font-size: .75rem; letter-spacing: .06em }
+    .orbit {
+      width: 1.75rem; height: 1.75rem; position: relative;
+      border: 2px solid #c8d6e5; border-radius: 50%;
+    }
+    .orbit::after {
+      content: ""; position: absolute; top: -.1rem; right: 0;
+      width: .5rem; height: .5rem; background: var(--gold);
+      box-shadow: 0 0 0 2px var(--bg); border-radius: 50%;
+    }
+    h1, h2, p { margin: 0 }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.7rem); line-height: 1.12; letter-spacing: -.04em; margin: 1.5rem 0 .65rem }
+    h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.025em }
+    p, header > small { color: var(--muted) }
+    main > p { max-width: 45rem }
+    form { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.3rem; align-items: start; margin-top: 1.5rem }
+    form > * { min-width: 0 }
+    label, legend { font-weight: 600 }
+    button, select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid #536a82; border-radius: .7rem }
+    button, select, .choices span { cursor: pointer; min-height: 2.9rem }
+    select, textarea { width: 100%; padding: .65rem }
+    select { margin: .4rem 0 1rem; text-overflow: ellipsis }
+    fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0 }
+    legend { padding: 0; margin-bottom: .45rem }
+    .number { display: inline-block; font-size: .85rem; width: 1.8rem; color: var(--gold) }
+    .choices { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: .4rem }
+    .choices label { position: relative }
+    .choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; opacity: 0 }
+    .choices span {
+      display: grid; place-items: center; background: var(--panel); color: var(--muted);
+      border-radius: .7rem; border: 1px solid #475e76; font-size: .95rem;
+    }
+    .choices input:checked + span, #copy { background: var(--gold); color: #221c13; border-color: var(--gold) }
+    .choices input:checked + span { font-weight: 750 }
+    .choices input:hover + span, button:hover, select:hover { border-color: var(--gold) }
+    :focus-visible, .choices input:focus-visible + span { outline: 3px solid #9ed5ff; outline-offset: 3px }
+    #steps p, footer, #feedback { font-size: .9rem }
+    aside { border: 1px solid var(--line); background: var(--panel); padding: 1.25rem; border-radius: 1.1rem; position: sticky; top: 1rem }
+    aside small { display: block; color: var(--gold); font-weight: 650; margin-bottom: .65rem }
+    #result p { margin-top: .65rem }
+    .actions { flex-wrap: wrap; margin-top: 1.2rem }
+    button { font-weight: 650; padding: .5rem 1rem; flex: auto }
+    #copy:disabled { background: transparent; color: var(--muted); border-color: var(--line); cursor: default }
+    #feedback:not(:empty), textarea { margin-top: .75rem }
+    footer { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.6rem }
+    @media (max-width: 46rem) {
+      form { grid-template-columns: 1fr }
+      aside { position: static; padding: 1rem }
+      header { padding: .85rem 0 }
+    }
+    @media (forced-colors: active) {
+      .choices input:checked + span { outline: 3px solid Highlight; outline-offset: -4px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="orbit" aria-hidden="true"></span>Orb1ta <small>VPN</small></div>
+    <small>Бланк офлайн</small>
+  </header>
+  <main>
+    <h1>Проверка мобильной связи</h1>
+    <p>Отключите Wi-Fi. На одной SIM-карте в одном месте проверьте одно и то же действие. Бланк только сравнивает ваши отметки.</p>
+    <noscript><p>Для сравнения нужен JavaScript. Без него откройте бланк phone-test.md в этом репозитории.</p></noscript>
+    <form id="check" autocomplete="off" hidden>
+      <div>
+        <label for="network">Что со связью без VPN?</label>
+        <select id="network">
+          <option value="">Выберите состояние</option>
+          <option value="data">Хотя бы один сайт открывается</option>
+          <option value="none">Нет мобильной сети</option>
+          <option value="off">Передача данных отключена</option>
+          <option value="unknown">Не могу определить</option>
+        </select>
+        <section id="steps" hidden aria-label="Сравнение режимов">
+          <label for="action">Что попробуете сделать?</label>
+          <select id="action">
+            <option value="page">Открыть новую страницу</option>
+            <option value="video">Посмотреть 30 секунд видео</option>
+            <option value="message">Отправить сообщение</option>
+            <option value="other">Другое действие</option>
+          </select>
+          <p>Получилось с первой попытки? Выберите «Да» или «Нет». Дайте каждому режиму до 30 секунд на подключение. Если не пробовали, выберите «Пропуск».</p>
+        </section>
+      </div>
+      <aside aria-label="Итог сравнения">
+        <div id="result" role="status" aria-atomic="true">
+          <small id="progress"></small>
+          <h2 id="title"></h2>
+          <p id="detail"></p>
+        </div>
+        <div class="actions">
+          <button type="button" id="copy" disabled>Скопировать итог</button>
+          <button type="reset" id="reset">Сбросить</button>
+        </div>
+        <p id="feedback" role="status"></p>
+        <textarea id="manual" hidden readonly rows="7" aria-label="Итог для копирования"></textarea>
+      </aside>
+    </form>
+  </main>
+  <footer>
+    <p>Бланк не подключается к сети и не сохраняет ответы. При смене действия или состояния сети отметки сбросятся.</p>
+  </footer>
+  <script>
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const form = byId('check');
+    const network = byId('network');
+    const action = byId('action');
+    const modes = [
+      ['before', 'Без VPN до проверки'],
+      ['auto', 'Автовыбор'],
+      ['lte', 'Автовыбор | LTE'],
+      ['after', 'Без VPN после проверки']
+    ];
+    const answers = { yes: 'Да', no: 'Нет', skip: 'Пропуск' };
+
+    for (const [index, [name, mode]] of modes.entries()) {
+      const field = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      const number = document.createElement('span');
+      number.className = 'number';
+      number.textContent = '0' + (index + 1);
+      legend.append(number, mode);
+      const choices = document.createElement('div');
+      choices.className = 'choices';
+      for (const [value, text] of Object.entries(answers)) {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = name;
+        input.value = value;
+        const caption = document.createElement('span');
+        caption.textContent = text;
+        label.append(input, caption);
+        choices.append(label);
+      }
+      field.append(legend, choices);
+      byId('steps').append(field);
+    }
+
+    function compare(connection, [before, auto, lte, after]) {
+      if (!connection) return ['initial', 'Начните со связи', 'Убедитесь, что телефон видит сеть и без VPN загружается хотя бы одна новая страница.'];
+      if (connection === 'none') return ['blocked', 'Нет мобильной сети', 'Для работы VPN нужно соединение с интернетом. Повторите проверку, когда телефон снова увидит сеть.'];
+      if (connection === 'off') return ['blocked', 'Данные отключены', 'VPN не восстановит отключенную передачу данных. Проверьте настройки SIM-карты и доступ к сети у оператора.'];
+      if (connection === 'unknown') return ['unknown', 'Проверьте доступ к сети', 'Откройте несколько новых страниц без Wi-Fi и VPN. Один значок LTE не подтверждает доступ к интернету.'];
+      if (!before || !auto || !lte || !after) return ['pending', 'Заполните четыре шага', 'В конце снова отключите VPN. Так вы проверите, изменился ли результат за время сравнения.'];
+      if (before !== 'skip' && after !== 'skip' && before !== after) return ['changed', 'Условия изменились', 'До и после проверки без VPN получились разные результаты. Повторите раунд в стабильных условиях.'];
+      if ([before, auto, lte, after].includes('skip')) return ['incomplete', 'Есть пропуски', 'Для полного сравнения нужны все четыре попытки. Пропуск не означает неудачу.'];
+      if (before === 'yes') return ['baseline', 'Получилось и без VPN', 'В начале и в конце действие удалось без VPN. В этом раунде подтвердить пользу VPN для него нельзя.'];
+      const note = 'Так получилось в этом раунде. Причину ограничения по одной проверке установить нельзя.';
+      if (auto === 'yes' && lte === 'yes') return ['both', 'Получилось в обоих режимах', note];
+      if (auto === 'yes') return ['auto', 'Получилось только в обычном режиме', note];
+      if (lte === 'yes') return ['lte', 'Получилось только в режиме LTE', note];
+      return ['neither', 'Оба режима не помогли', 'Действие не удалось ни в одной попытке. Это само по себе не доказывает, что сигнал глушат.'];
+    }
+
+    let summary = '';
+    function render() {
+      const values = modes.map(([name]) => form.elements.namedItem(name).value);
+      const [state, title, detail] = compare(network.value, values);
+      const testing = network.value === 'data';
+      byId('steps').hidden = !testing;
+      byId('result').dataset.state = state;
+      byId('progress').textContent = testing ? 'Отмечено ' + values.filter(Boolean).length + ' из 4' : 'Итог';
+      byId('title').textContent = title;
+      byId('detail').textContent = detail;
+      byId('copy').disabled = state === 'initial' || state === 'pending';
+      byId('manual').hidden = true;
+      byId('manual').value = '';
+      byId('feedback').textContent = '';
+      const lines = ['Orb1ta VPN · Проверка мобильной связи', network.selectedOptions[0].text];
+      if (testing) {
+        lines.push(action.selectedOptions[0].text);
+        modes.forEach(([, mode], i) => lines.push(mode + ' · ' + (answers[values[i]] || 'Без отметки')));
+      }
+      summary = [...lines, title + '. ' + detail].join('\n');
+    }
+
+    form.addEventListener('change', event => {
+      if (event.target === network || event.target === action) {
+        form.querySelectorAll('input').forEach(input => { input.checked = false; });
+      }
+      render();
+    });
+    // The browser restores the form values after dispatching the reset event.
+    form.addEventListener('reset', () => setTimeout(render, 0));
+    byId('copy').addEventListener('click', async () => {
+      const text = summary;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (summary === text) byId('feedback').textContent = 'Итог скопирован.';
+      } catch {
+        if (summary !== text) return;
+        const manual = byId('manual');
+        manual.value = text;
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+        byId('feedback').textContent = 'Скопируйте выделенный текст вручную.';
+      }
+    });
+    render();
+    form.hidden = false;
+  </script>
+</body>
+</html>
